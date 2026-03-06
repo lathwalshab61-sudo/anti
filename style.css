@@ -1,0 +1,247 @@
+/* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Prevent scrolling when objects fall */
+}
+
+/* Base Wrapper */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 15px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #000;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #000;
+    box-shadow: 2px 2px 0px #00E5FF;
+    cursor: pointer;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -80px;
+}
+
+/* Logo */
+.logo-container {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 7vw; 
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+    user-select: none;
+    line-height: 1;
+    color: #fff;
+    -webkit-text-stroke: 2px #000; /* Aggressive black outline */
+    text-shadow: 6px 6px 0px #000; /* Heavy shadow */
+}
+
+/* Bold Aggressive Colors */
+.logo-container span:nth-child(1) { color: #00E5FF; } /* A */
+.logo-container span:nth-child(2) { color: #FF003C; } /* N */
+.logo-container span:nth-child(3) { color: #FFEA00; } /* T */
+.logo-container span:nth-child(4) { color: #00E5FF; } /* I */
+.logo-container span:nth-child(5) { color: #39FF14; } /* G */
+.logo-container span:nth-child(6) { color: #FF003C; } /* R */
+.logo-container span:nth-child(7) { color: #FFEA00; } /* A */
+.logo-container span:nth-child(8) { color: #00E5FF; } /* V */
+.logo-container span:nth-child(9) { color: #39FF14; } /* I */
+.logo-container span:nth-child(10) { color: #FF003C;} /* T */
+.logo-container span:nth-child(11) { color: #FFEA00;} /* Y */
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 580px;
+    height: 48px;
+    background: #fff;
+    border: 2px solid #000; /* Thicker sharper border */
+    border-radius: 24px;
+    padding: 0 14px;
+    margin-bottom: 30px;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+.search-bar:hover, .search-bar:focus-within {
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.2);
+    transform: translate(-2px, -2px);
+}
+
+.search-bar svg {
+    width: 20px;
+    height: 20px;
+}
+
+.search-input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding: 0 10px;
+    height: 100%;
+    background: transparent;
+    font-weight: bold;
+}
+
+.mic-icon {
+    cursor: pointer;
+}
+
+/* Buttons */
+.buttons-container {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    background-color: #f8f9fa;
+    border: 2px solid #000;
+    border-radius: 4px;
+    color: #000;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 11px 4px;
+    padding: 0 16px;
+    line-height: 27px;
+    height: 36px;
+    min-width: 54px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 3px 3px 0px rgba(0,0,0,1);
+    transition: all 0.1s;
+}
+
+.btn:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #00E5FF;
+}
+
+.btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px rgba(0,0,0,0);
+}
+
+/* Break Gravity Button - Extra Aggressive Design */
+.btn-gravity {
+    background-color: #FF003C;
+    color: #fff;
+    font-weight: 900;
+    border: 2px solid #000;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.btn-gravity:hover {
+    background-color: #000; 
+    color: #FF003C;
+    border-color: #FF003C;
+    box-shadow: 5px 5px 0px #39FF14; 
+    transform: scale(1.05) translate(-2px, -2px);
+}
+
+/* Footer */
+.footer {
+    background: #f2f2f2;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    font-size: 14px;
+    border-top: 2px solid #000;
+    font-weight: bold;
+}
+
+.footer-links a {
+    color: #000;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    color: #FF003C;
+}
+
+/* 
+ * PHYSICS STATE CLASSES
+ * These apply when gravity breaks to detach elements from normal flow
+ */
+.physics-el {
+    position: absolute !important;
+    margin: 0 !important;
+    transform-origin: center center;
+    z-index: 1000;
+    /* Remove transitions safely during physics loop */
+    transition: none !important;
+    cursor: grab;
+}
+
+.physics-el:active {
+    cursor: grabbing;
+}
+
+/* Shake Animation */
+@keyframes violent-shake {
+    0% { transform: translate(2px, 2px) rotate(0deg); filter: hue-rotate(0deg); }
+    10% { transform: translate(-2px, -4px) rotate(-2deg); }
+    20% { transform: translate(-6px, 0px) rotate(2deg); filter: hue-rotate(90deg) }
+    30% { transform: translate(6px, 4px) rotate(0deg); }
+    40% { transform: translate(2px, -2px) rotate(2deg); }
+    50% { transform: translate(-2px, 4px) rotate(-2deg); filter: hue-rotate(180deg) }
+    60% { transform: translate(-6px, 2px) rotate(0deg); }
+    70% { transform: translate(6px, 2px) rotate(-2deg); }
+    80% { transform: translate(-2px, -2px) rotate(2deg); filter: hue-rotate(270deg) }
+    90% { transform: translate(2px, 4px) rotate(0deg); }
+    100% { transform: translate(2px, -4px) rotate(-2deg); filter: hue-rotate(360deg) }
+}
+
+.shaking {
+    animation: violent-shake 0.1s infinite;
+    background-color: #ffcccc;
+}
